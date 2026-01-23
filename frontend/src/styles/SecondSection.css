@@ -1,0 +1,234 @@
+/* SecondSection.css */
+
+.second-section {
+  display: flex;
+  justify-content: center; /* center the pair of cards */
+  align-items: flex-start;
+  gap: 2rem;
+  min-height: 83vh;
+  padding: 4rem 0;
+  background-color: #fdfdfd;
+}
+
+/* Center the whole block and match hero max-width */
+.section-inner {
+  width: 100%;
+  max-width: 1300px;
+  padding: 0 0rem;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+/* 65 / 35 split */
+.sec-left {
+  flex: 7 1 0;
+}
+
+.sec-right {
+  flex: 3 1 0;
+  max-height: 640px;
+}
+
+/* Make it stack nicely on small screens */
+@media (max-width: 900px) {
+  .second-section {
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+  }
+}
+
+.sec-left,
+.sec-right {
+  flex: 0 0 auto;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Left side */
+.sec-header h2 {
+  font-family: poppins, sans-serif;
+  font-size: 2.3rem;
+  margin: 0 0 0.4rem;
+  color: #b76e4b;
+}
+
+.sec-header p {
+  margin: 0;
+  color: #ada9a9;
+  font-size: 0.98rem;
+}
+
+.btn-row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.primary-btn,
+.ghost-btn {
+  padding: 0.6rem 1.5rem;
+  border-radius: 555px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease,
+    color 0.2s ease;
+}
+
+.primary-btn {
+  background: #b76e4b;
+  color: #ffffff;
+  /* box-shadow: 0 8px 20px rgba(29, 154, 108, 0.35); */
+}
+
+.primary-btn:hover:not(.disabled) {
+  transform: translateY(-2px);
+  /* box-shadow: 0 12px 28px rgba(29, 154, 108, 0.4); */
+}
+
+.primary-btn.disabled,
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.ghost-btn {
+  background: transparent;
+  color: #b76e4b;
+  border: 1px solid rgba(29, 154, 108, 0.4);
+}
+
+.ghost-btn:hover {
+  background: rgba(29, 154, 108, 0.06);
+}
+
+/* Control chips */
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+
+.chip-btn {
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  font-size: 0.82rem;
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.chip-btn:hover {
+  background: #eef2ff;
+  border-color: #6366f1;
+  transform: translateY(-1px);
+}
+
+.chip-btn.danger {
+  border-color: #fca5a5;
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
+.chip-btn.danger:hover {
+  background: #fee2e2;
+}
+
+/* Make the video area grow to fill available height */
+.video-wrapper {
+  margin-top: 1.8rem;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  min-height: 240px;
+  flex: 1;
+}
+
+.video-feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-placeholder {
+  font-size: 0.95rem;
+  color: #9ca3af;
+}
+
+/* Right side: detected text */
+.sec-right h3 {
+  font-size: 1.9rem;
+  margin: 0 0 1rem;
+  color: #b76e4b;
+}
+
+/* Same for the text box on the right */
+.text-output {
+  /* flex: 1; */
+  min-height: 340px;
+  padding: 1.2rem 1rem;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  font-size: 1.05rem;
+  color: #c2bab7;
+  line-height: 1.6;
+}
+
+.speech-btn {
+  margin-top: 1.3rem;
+  background: #f97316;
+  border: none;
+  padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 8px 18px rgba(249, 115, 22, 0.3);
+}
+
+.speech-btn:hover:not(:disabled) {
+  background: #ea580c;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(234, 88, 12, 0.35);
+}
+
+.speech-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+/* Keep Speak button pinned under the box */
+.sec-right .speech-btn {
+  margin-top: 1.2rem;
+  align-self: flex-start;
+}
+
+@media (max-width: 900px) {
+  .second-section {
+    padding: 3rem 0;
+  }
+
+  .section-inner {
+    flex-direction: column;
+  }
+}

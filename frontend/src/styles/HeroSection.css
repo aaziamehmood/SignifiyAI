@@ -1,0 +1,154 @@
+@import url("https://fonts.googleapis.com/css2?family=DancingScript&display=swap");
+
+.hero {
+  background-color: #b76e4b;
+  color: #ffffff;
+  padding: 4.5rem 6vw 4.5rem;
+  box-sizing: border-box;
+}
+
+.hero-main {
+  display: flex;
+  align-items: center;
+  /* justify-content: space-between; */
+  /* gap: 1rem; */
+  margin-top: 3rem;
+  min-height: 540px;
+}
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hero-copy {
+  flex: 0 0 70%;
+  /* max-width: 540px; */
+}
+
+.hero-visual {
+  flex: 0 0 30%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Text */
+.hero-kicker {
+  display: inline-block;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 0.4rem;
+}
+
+.hero h1 {
+  font-size: 3.1rem; /* up from ~2.6–2.8 */
+  font-weight: 700;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.05;
+  /* margin: 0 0 0.8rem; */
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+
+.hero p {
+  font-size: 1.05rem;
+  max-width: 480px;
+  opacity: 0.95;
+}
+
+/* Actions */
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+
+.hero-cta {
+  padding: 0.75rem 1.8rem;
+  border-radius: 999px;
+  border: none;
+  background-color: #ffd37a;
+  color: #5a361f;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hero-secondary {
+  padding: 0.75rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: transparent;
+  color: #ffeedd;
+  font-weight: 500;
+  cursor: pointer;
+}
+.hero-visual {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+.hero-gesture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+.gesture-caption {
+  font-family: "Dancing Script";
+  font-size: 10px;
+  letter-spacing: 0.07em;
+}
+.gesture-circle {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 20%, #ffe8ba, #f29a4f);
+  box-shadow: 0 26px 55px rgba(0, 0, 0, 0.28);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible; /* important: allow content to escape */
+}
+
+.gesture-circle::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+/* make it “burst” above the top edge */
+.gesture-emoji {
+  font-size: 11rem;
+  transform: translateY(-55px); /* stronger negative value */
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.5));
+  animation: gestureFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes gestureFloat {
+  0%,
+  100% {
+    transform: translateY(-55px) scale(1);
+  }
+  50% {
+    transform: translateY(-110px) scale(1.05);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-main {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: auto;
+  }
+
+  .hero-visual {
+    justify-content: center;
+    width: 100%;
+    margin-top: 1.8rem;
+  }
+}
